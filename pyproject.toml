@@ -1,0 +1,12 @@
+[project]
+name = "realtime-news-summary"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+description = "Naver News + OpenAI summary service"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.32.1",
+  "httpx==0.28.1",
+  "openai==1.57.4",
+  "python-dotenv==1.0.1",
+]

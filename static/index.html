@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실시간 뉴스 요약</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◇</span>
+      <div>
+        <h1>실시간 뉴스 요약</h1>
+        <p class="tagline">네이버 뉴스 + AI 분석 · 키워드 · 감정 · 카테고리 · 트렌드</p>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="테마 전환">◐</button>
+  </header>
+
+  <main class="container">
+    <section class="panel search-panel">
+      <label for="query" class="label">검색 키워드</label>
+      <div class="search-row">
+        <input type="text" id="query" name="query" placeholder="예: 인공지능, 금리, 반도체…" autocomplete="off" />
+        <button type="button" class="btn primary" id="btnSearch">분석하기</button>
+      </div>
+      <div class="presets">
+        <span class="label subtle">기간</span>
+        <button type="button" class="btn ghost" data-preset="today">오늘</button>
+        <button type="button" class="btn ghost" data-preset="week">이번 주</button>
+        <button type="button" class="btn ghost" data-preset="none">전체 (날짜 필터 없음)</button>
+      </div>
+      <div class="quick-keywords" aria-label="주제 바로가기">
+        <span class="label subtle">주제</span>
+        <button type="button" class="btn ghost" data-quick-keyword="정치">정치</button>
+        <button type="button" class="btn ghost" data-quick-keyword="경제">경제</button>
+        <button type="button" class="btn ghost" data-quick-keyword="사회">사회</button>
+        <button type="button" class="btn ghost" data-quick-keyword="IT">IT·과학</button>
+        <button type="button" class="btn ghost" data-quick-keyword="스포츠">스포츠</button>
+        <button type="button" class="btn ghost" data-quick-keyword="국제">국제</button>
+        <button type="button" class="btn ghost" data-quick-keyword="반도체">반도체</button>
+        <button type="button" class="btn ghost" data-quick-keyword="부동산">부동산</button>
+        <button type="button" class="btn ghost" data-quick-keyword="EBS 교육방송">EBS 교육방송</button>
+      </div>
+      <p class="hint" id="presetHint">현재: 날짜 필터 없음 · 최신순 최대 100건</p>
+    </section>
+
+    <div class="loading" id="loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>뉴스를 불러오고 AI가 분석 중입니다…</p>
+    </div>
+
+    <p class="error" id="errorMsg" hidden></p>
+
+    <section class="results" id="results" hidden>
+      <div class="grid-top">
+        <article class="card analysis-main">
+          <h2>종합 요약</h2>
+          <p class="summary-text" id="summaryText"></p>
+        </article>
+        <article class="card sentiment-card">
+          <h2>감정 분석</h2>
+          <div class="sentiment-row">
+            <span class="sentiment-label" id="sentLabel">—</span>
+            <span class="sentiment-score" id="sentScore"></span>
+          </div>
+          <div class="gauge" role="progressbar" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" id="sentGauge">
+            <div class="gauge-fill" id="gaugeFill"></div>
+          </div>
+          <p class="rationale" id="sentRationale"></p>
+        </article>
+      </div>
+
+      <div class="grid-mid">
+        <article class="card">
+          <h2>키워드 (중요도)</h2>
+          <ul class="keyword-list" id="keywordList"></ul>
+        </article>
+        <article class="card">
+          <h2>카테고리</h2>
+          <ul class="category-list" id="categoryList"></ul>
+        </article>
+        <article class="card trend-card">
+          <h2>트렌드 인사이트</h2>
+          <ul class="trend-list" id="trendList"></ul>
+        </article>
+      </div>
+
+      <article class="card articles-card">
+        <h2>원문 기사 <span class="count" id="articleCount"></span></h2>
+        <ul class="article-list" id="articleList"></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Powered by Naver Search API &amp; OpenAI · 로컬 실행 시 <code>.env</code>에 API 키를 설정하세요.</p>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
